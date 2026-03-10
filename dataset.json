@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1761461039942,
+    "group_id": "1761461039",
+    "title": "memories",
+    "message": "good morning",
+    "privacy": "private",
+    "unlock": "2025-10-27",
+    "email": "divyadanampalli@gmail.com",
+    "sendEmail": true,
+    "lat": "17.583708",
+    "lng": "78.420388",
+    "contributor": "",
+    "files": [
+      {
+        "name": "1761461039_Screenshot_2025-08-17_210701.png",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761461039_Screenshot_2025-08-17_210701.png",
+        "folder": "images"
+      }
+    ],
+    "emailed": true,
+    "created_at": "2025-10-26T06:43:59.942171+00:00",
+    "emailed_at": "2025-10-30T15:16:55.930297+00:00"
+  },
+  {
+    "id": 1761461926484,
+    "group_id": "1761461926",
+    "title": "memories",
+    "message": "heyy helloo today i am so happy!!!",
+    "privacy": "private",
+    "unlock": "2025-10-28",
+    "email": "divyadanampalli@gmail.com",
+    "sendEmail": true,
+    "lat": "17.521050",
+    "lng": "78.476083",
+    "contributor": "Sravanthi",
+    "files": [
+      {
+        "name": "1761461926_SHINCHAN.jpg",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761461926_SHINCHAN.jpg",
+        "folder": "images"
+      }
+    ],
+    "emailed": true,
+    "created_at": "2025-10-26T06:58:46.484637+00:00",
+    "emailed_at": "2025-10-30T15:17:03.087213+00:00"
+  },
+  {
+    "id": 1761468667314,
+    "group_id": "1761468667",
+    "title": "future",
+    "message": "heyyyyyyyyyyyyy",
+    "privacy": "private",
+    "unlock": "2025-10-28",
+    "email": "divyadanampalli@gmail.com",
+    "sendEmail": true,
+    "lat": "17.521050",
+    "lng": "78.476083",
+    "contributor": "Sravanthi",
+    "files": [
+      {
+        "name": "1761468667_Screenshot_2025-07-27_145606.png",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761468667_Screenshot_2025-07-27_145606.png",
+        "folder": "images"
+      }
+    ],
+    "emailed": true,
+    "created_at": "2025-10-26T08:51:07.314475+00:00",
+    "emailed_at": "2025-10-30T15:17:08.965717+00:00"
+  },
+  {
+    "id": 1761837523690,
+    "group_id": "1761837523",
+    "title": "birthdayy",
+    "message": "happyy birthdayy to you",
+    "privacy": "private",
+    "unlock": "2025-10-31",
+    "email": "divyadanampalli@gmail.com",
+    "sendEmail": true,
+    "lat": "17.521050",
+    "lng": "78.449869",
+    "contributor": "Divya",
+    "files": [
+      {
+        "name": "1761837523_1000058285.jpg",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761837523_1000058285.jpg",
+        "folder": "images"
+      }
+    ],
+    "emailed": true,
+    "created_at": "2025-10-30T15:18:43.690548+00:00",
+    "emailed_at": "2025-10-31T04:16:25.933770+00:00"
+  },
+  {
+    "id": 1761837623196,
+    "group_id": "1761837623",
+    "title": "good morning",
+    "message": "hey good morning",
+    "privacy": "private",
+    "unlock": "2025-10-31",
+    "email": "divyadanampalli99@gmail.com",
+    "sendEmail": true,
+    "lat": "17.521050",
+    "lng": "78.449869",
+    "contributor": "",
+    "files": [
+      {
+        "name": "1761837623_486841.jpg",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761837623_486841.jpg",
+        "folder": "images"
+      },
+      {
+        "name": "1761837623_1629294316594.jpg",
+        "path": "C:\\Users\\danam\\Downloads\\dtc main\\uploads\\images\\1761837623_1629294316594.jpg",
+        "folder": "images"
+      }
+    ],
+    "emailed": true,
+    "created_at": "2025-10-30T15:20:23.196064+00:00",
+    "emailed_at": "2025-10-31T04:16:30.295652+00:00"
+  }
+]

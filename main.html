@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Digital Time Capsule</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: linear-gradient(135deg,#6a8dfb 0%,#a66cff 50%,#ff6a88 100%);
+  --shadow: 0 10px 35px rgba(15,23,42,.18);
+  --card-bg: rgba(255,255,255,.9);
+  --text: #0f172a;
+  --accent: #ff6a88;
+}
+.dark {
+  --bg: radial-gradient(1000px 600px at 10% -10%,#0b1221 20%,#0e1a34 60%,#101827 100%);
+  --shadow:0 10px 35px rgba(2,6,23,.6);
+  --card-bg: rgba(17,24,39,.6);
+  --text: #e5e7eb;
+  --accent: #10b981;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:var(--bg);transition:background 0.5s,color 0.5s}
+.container{max-width:1100px;margin:18px auto;padding:16px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heading h1{font-family:Montserrat;font-size:28px;margin:0;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,0.3)}
+.heading p{margin:0;font-size:14px;color:#fff;opacity:0.9}
+.theme-toggle{padding:6px 12px;border-radius:8px;border:none;background:#fff;color:#333;font-weight:600;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+.form-wrap{max-width:860px;margin:26px auto;background:var(--card-bg);padding:26px;border-radius:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px}
+.two{grid-template-columns:repeat(2,1fr)}
+label{font-size:13px;font-weight:600}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #e5e7eb}
+textarea{min-height:90px}
+.dropzone{border:2px dashed #e5e7eb;padding:14px;border-radius:12px;display:grid;place-items:center;min-height:90px;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.thumb{width:80px;height:60px;border-radius:8px;border:1px solid #e5e7eb;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px;background:#fff;position:relative;font-size:10px;text-align:center}
+.thumb img,.thumb video,.thumb audio{width:100%;height:100%;object-fit:cover}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+.btn-gradient{background:linear-gradient(90deg,#ff6a88,#ff99ac);color:#fff}
+.capsules{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card-bg);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,.06);position:relative;overflow:hidden}
+.help{font-size:12px;color:#64748b;margin:4px 0}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,.5);z-index:200}
+.modal.show{display:grid}
+.badge{position:fixed;top:20px;right:20px;padding:12px 16px;background:var(--accent);color:#fff;border-radius:12px;box-shadow:var(--shadow);font-weight:600;z-index:300;animation:pop 0.6s ease;}
+@keyframes pop{0%{transform:scale(0.5);opacity:0}50%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+.confetti-piece{position:absolute;width:8px;height:8px;background:var(--accent);opacity:0;animation:fall 1s forwards;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(200px) rotate(360deg);opacity:0}}
+.countdown{font-size:12px;font-weight:600;color:var(--accent)}
+.page{display:none}
+.page.active{display:block}
+.nav-buttons{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Heading + Theme toggle -->
+<div class="heading">
+  <div>
+    <h1>📦 Digital Time Capsule</h1>
+    <p>Lock your memories, unlock the future!</p>
+  </div>
+  <button class="theme-toggle" id="themeBtn">Toggle Theme</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="form-wrap page active" id="page1">
+<h2 style="font-family:Montserrat">Create / Join Time Capsule</h2>
+<form id="capsuleForm" class="grid">
+  <div class="grid two">
+    <label>Title <input name="title" type="text" placeholder="Capsule title" required></label>
+    <label>Unlock Date <input name="unlockDate" type="date" required></label>
+  </div>
+  <label>Message <textarea name="message" placeholder="Write a message..."></textarea></label>
+  <div class="grid two">
+    <label>Group ID (optional) <input name="group_id" placeholder="Join existing capsule (share this ID)"></label>
+    <label>Your name (optional) <input name="contributor" placeholder="Your display name"></label>
+  </div>
+  <div class="nav-buttons">
+    <div></div>
+    <button type="button" class="btn btn-gradient" id="nextBtn">Next →</button>
+  </div>
+</form>
+</div>
+
+<!-- PAGE 2 -->
+<div class="form-wrap page" id="page2">
+<form id="capsuleForm2" class="grid">
+  <div class="grid two">
+    <label>Recipient Email <input name="email" type="email" placeholder="name@example.com"></label>
+    <label>Send email on unlock?
+      <select name="sendEmail"><option value="no">No</option><option value="yes">Yes</option></select>
+    </label>
+  </div>
+  <label>Location (optional)
+    <div class="grid two">
+      <input name="lat" placeholder="Lat">
+      <input name="lng" placeholder="Lng">
+    </div>
+    <button type="button" id="useMyLoc" class="btn" style="margin-top:8px">Use my location</button>
+  </label>
+  <label>Upload Media (images, videos, audio)</label>
+  <div class="dropzone" id="dropzone">Click or drop files
+    <input id="fileInput" type="file" multiple style="display:none" accept="image/*,video/*,audio/*">
+  </div>
+  <div id="thumbs" class="thumbs"></div>
+  <div class="nav-buttons">
+    <button type="button" class="btn" id="backBtn">← Back</button>
+    <div style="display:flex;gap:8px">
+      <button type="reset" class="btn">Reset</button>
+      <button type="submit" class="btn btn-gradient">Save Capsule</button>
+    </div>
+  </div>
+</form>
+</div>
+
+<!-- Capsules Section -->
+<section style="margin-top:22px">
+<h2>⏳ My Capsules</h2>
+<div id="capsuleList" class="capsules"></div>
+</section>
+
+<!-- Gallery Section -->
+<section style="margin-top:22px">
+<h2>🖼️ Gallery (Unlocked Capsules)</h2>
+<div id="galleryList" class="capsules"></div>
+</section>
+
+<!-- Modals -->
+<div id="successModal" class="modal">
+<div style="background:#fff;padding:18px;border-radius:12px;text-align:center">
+<h3>Saved ✅</h3>
+<p id="successText" class="help"></p>
+<button id="closeModal" class="btn">Close</button>
+</div>
+</div>
+
+<!-- Badge & Confetti container -->
+<div id="badgeContainer"></div>
+<div id="confettiContainer" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></div>
+
+<script>
+const API_BASE = 'http://localhost:5000';
+const $ = s=>document.querySelector(s);
+
+// Theme toggle
+document.getElementById('themeBtn').onclick = ()=>document.documentElement.classList.toggle('dark');
+
+// Page navigation
+$('#nextBtn').onclick = ()=>{ $('#page1').classList.remove('active'); $('#page2').classList.add('active'); }
+$('#backBtn').onclick = ()=>{ $('#page2').classList.remove('active'); $('#page1').classList.add('active'); }
+
+// Uploads & thumbs
+const uploads=[]; const thumbs=$('#thumbs');
+$('#dropzone').onclick = ()=>$('#fileInput').click();
+['dragover','dragenter'].forEach(e=>$('#dropzone').addEventListener(e,ev=>{ev.preventDefault();$('#dropzone').style.background='#f7f7f7'}));
+['dragleave','drop'].forEach(e=>$('#dropzone').addEventListener(e,ev=>{ev.preventDefault();$('#dropzone').style.background=''}));
+function addFiles(files){ [...files].forEach(f=>uploads.push({file:f})); renderThumbs(); }
+$('#fileInput').onchange = e => addFiles(e.target.files);
+$('#dropzone').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+function renderThumbs(){ thumbs.innerHTML=''; uploads.forEach((u,i)=>{ const div=document.createElement('div'); div.className='thumb'; div.title=u.file.name; if(u.file.type.startsWith('image/')){const img=document.createElement('img'); img.src=URL.createObjectURL(u.file); div.appendChild(img);} else if(u.file.type.startsWith('video/')){const v=document.createElement('video'); v.src=URL.createObjectURL(u.file); v.muted=true; v.controls=true; div.appendChild(v);} else if(u.file.type.startsWith('audio/')){const a=document.createElement('audio'); a.src=URL.createObjectURL(u.file); a.controls=true; a.style.width='100%'; div.appendChild(a);} else div.textContent=u.file.name; const rm=document.createElement('button'); rm.textContent='✕'; rm.style.position='absolute'; rm.style.margin='-50px 0 0 50px'; rm.onclick=()=>{uploads.splice(i,1);renderThumbs();}; div.appendChild(rm); thumbs.appendChild(div); }); }
+
+// Geolocation
+$('#useMyLoc').onclick=()=>{ if(!navigator.geolocation){ alert('Geolocation not supported'); return; } navigator.geolocation.getCurrentPosition(pos=>{ const f=$('#capsuleForm2'); f.lat.value=pos.coords.latitude.toFixed(6); f.lng.value=pos.coords.longitude.toFixed(6); alert('Location set!'); }, err=>alert('Location error: '+(err.message||err.code))); }
+
+// Badge & Confetti
+function showBadge(text){ const div=document.createElement('div'); div.className='badge'; div.textContent=text; document.body.appendChild(div); setTimeout(()=>div.remove(),3000); }
+function showConfetti(){ const container=document.getElementById('confettiContainer'); for(let i=0;i<40;i++){ const c=document.createElement('div'); c.className='confetti-piece'; c.style.left=Math.random()*window.innerWidth+'px'; c.style.background=['#ff6a88','#ff99ac','#10b981','#fcd34d'][Math.floor(Math.random()*4)]; container.appendChild(c); setTimeout(()=>c.remove(),1000); } }
+
+// Submit capsule (merge both pages)
+$('#capsuleForm2').onsubmit = async (e)=>{
+  e.preventDefault();
+  const f1 = $('#capsuleForm'), f2 = e.target;
+  const formData = new FormData();
+  formData.append('title', f1.title.value||'Untitled');
+  formData.append('message', f1.message.value||'');
+  formData.append('unlockDate', f1.unlockDate.value);
+  formData.append('group_id', f1.group_id.value||'');
+  formData.append('contributor', f1.contributor.value||'');
+  formData.append('email', f2.email.value||'');
+  formData.append('sendEmail', f2.sendEmail.value||'no');
+  formData.append('lat', f2.lat.value||'');
+  formData.append('lng', f2.lng.value||'');
+  uploads.forEach(u=>formData.append('files',u.file));
+  try{
+    const res = await fetch(API_BASE+'/upload',{method:'POST',body:formData});
+    const data = await res.json();
+    if(data.status==='success'){
+      $('#successText').textContent=`Saved. Group ID: ${data.capsule.group_id||'N/A'}`;
+      $('#successModal').classList.add('show');
+      $('#closeModal').onclick = ()=>$('#successModal').classList.remove('show');
+      f1.reset(); f2.reset(); uploads.length=0; renderThumbs();
+      loadCapsules(); loadGallery();
+      showBadge('🎉 Capsule Created!');
+    } else alert('Save failed: '+(data.error||'unknown'));
+  } catch(err){ console.error(err); alert('Upload error: '+err); }
+};
+
+// Load capsules & gallery
+async function loadCapsules(){
+  try{
+    const res = await fetch(API_BASE+'/capsules'); const data = await res.json();
+    const list=$('#capsuleList'); list.innerHTML='';
+    data.forEach(c=>{
+      const d=document.createElement('div'); d.className='card';
+      let mediaHTML=''; (c.files||[]).forEach(f=>{
+        const url=`${API_BASE}/media/${f.folder}/${f.name}`;
+        if(f.folder==='images') mediaHTML+=`<img src="${url}" style="width:100%;border-radius:6px;margin-top:6px">`;
+        else if(f.folder==='videos') mediaHTML+=`<video src="${url}" controls style="width:100%;border-radius:6px;margin-top:6px"></video>`;
+        else if(f.folder==='audio') mediaHTML+=`<audio src="${url}" controls style="width:100%;margin-top:6px"></audio>`;
+      });
+      d.innerHTML=`<h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.message||'')}</p>${mediaHTML}<p class="help">Group: ${c.group_id||'—'}</p>`;
+      if(c.unlock){ const span=document.createElement('span'); span.className='countdown'; d.appendChild(span);
+        const unlockDate=new Date(c.unlock);
+        const interval=setInterval(()=>{
+          const diff=unlockDate-new Date();
+          if(diff>0){ const dH=Math.floor(diff/1000/60/60); const dM=Math.floor(diff/1000/60)%60; const dS=Math.floor(diff/1000)%60;
+            span.textContent=`Unlock in: ${dH}h ${dM}m ${dS}s`;
+          } else { span.textContent='🔓 Unlocked!'; clearInterval(interval); showConfetti(); }
+        },1000);
+      }
+      list.appendChild(d);
+    });
+  } catch(err){ console.error(err); }
+}
+
+async function loadGallery(){
+  try{
+    const res = await fetch(API_BASE+'/gallery'); const data = await res.json();
+    const list=$('#galleryList'); list.innerHTML='';
+    data.forEach(c=>{
+      const d=document.createElement('div'); d.className='card';
+      let mediaHTML=''; (c.files||[]).forEach(f=>{
+        const url=`${API_BASE}/media/${f.folder}/${f.name}`;
+        if(f.folder==='images') mediaHTML+=`<img src="${url}" style="width:100%;border-radius:6px;margin-top:6px">`;
+        else if(f.folder==='videos') mediaHTML+=`<video src="${url}" controls style="width:100%;border-radius:6px;margin-top:6px"></video>`;
+        else if(f.folder==='audio') mediaHTML+=`<audio src="${url}" controls style="width:100%;margin-top:6px"></audio>`;
+      });
+      d.innerHTML=`<h3>${escapeHtml(c.title)}</h3>${mediaHTML}<p>${escapeHtml(c.message||'')}</p><p class="help">Unlocked: ${c.unlock}</p>`;
+      list.appendChild(d);
+    });
+  } catch(err){ console.error(err); }
+}
+
+function escapeHtml(s){ if(!s) return ''; return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+loadCapsules(); loadGallery();
+</script>
+</body>
+</html>
